@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Калькуляторы — Gilbert Club</title>
+  <meta name="description" content="FIB-4, APRI, критерии МАЖБП / МетАБП / АБП и расчёт доз алкоголя.">
+  <meta name="theme-color" content="#FFC928">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('gc-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="calc">
+  <header id="header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="crumbs"><a href="index.html">Главная</a><span>/</span><span>Калькуляторы</span></nav>
+        <h1>Калькуляторы</h1>
+        <p>Быстрые расчёты для ежедневной практики. Работают на телефоне, данные никуда не отправляются.</p>
+      </div>
+    </section>
+
+    <section style="padding-bottom:64px">
+      <div class="container">
+        <div class="calc-tabs" role="tablist">
+          <button class="chip is-active" data-tab="fib4">FIB-4</button>
+          <button class="chip" data-tab="apri">APRI</button>
+          <button class="chip" data-tab="masld">МАЖБП / МетАБП / АБП</button>
+          <button class="chip" data-tab="alco">Дозы алкоголя</button>
+        </div>
+
+        <div class="calc-layout">
+          <div class="panel">
+            <!-- FIB-4 -->
+            <div class="calc is-active" id="fib4">
+              <h2>FIB-4</h2>
+              <p>Неинвазивная оценка риска выраженного фиброза печени.</p>
+              <div class="fields">
+                <div class="field"><label for="f-age">Возраст</label><div class="input"><input id="f-age" type="number" inputmode="decimal" placeholder="45"><span class="unit">лет</span></div></div>
+                <div class="field"><label for="f-plt">Тромбоциты</label><div class="input"><input id="f-plt" type="number" inputmode="decimal" placeholder="220"><span class="unit">×10⁹/л</span></div></div>
+                <div class="field"><label for="f-ast">АСТ</label><div class="input"><input id="f-ast" type="number" inputmode="decimal" placeholder="30"><span class="unit">Ед/л</span></div></div>
+                <div class="field"><label for="f-alt">АЛТ</label><div class="input"><input id="f-alt" type="number" inputmode="decimal" placeholder="35"><span class="unit">Ед/л</span></div></div>
+              </div>
+            </div>
+
+            <!-- APRI -->
+            <div class="calc" id="apri">
+              <h2>APRI</h2>
+              <p>Индекс отношения АСТ к тромбоцитам.</p>
+              <div class="fields">
+                <div class="field"><label for="a-ast">АСТ</label><div class="input"><input id="a-ast" type="number" inputmode="decimal" placeholder="30"><span class="unit">Ед/л</span></div></div>
+                <div class="field"><label for="a-uln">Верхняя граница нормы АСТ</label><div class="input"><input id="a-uln" type="number" inputmode="decimal" value="40"><span class="unit">Ед/л</span></div></div>
+                <div class="field"><label for="a-plt">Тромбоциты</label><div class="input"><input id="a-plt" type="number" inputmode="decimal" placeholder="220"><span class="unit">×10⁹/л</span></div></div>
+              </div>
+            </div>
+
+            <!-- МАЖБП -->
+            <div class="calc" id="masld">
+              <h2>Критерии МАЖБП / МетАБП / АБП</h2>
+              <p>Классификация стеатотической болезни печени (консенсус AASLD/EASL/ALEH, 2023).</p>
+              <div class="field" style="max-width:320px"><label>Пол</label><div class="seg" id="m-sex"><button class="is-active" data-v="f">Женский</button><button data-v="m">Мужской</button></div></div>
+              <div class="group-title">Стеатоз печени</div>
+              <label class="check"><input type="checkbox" id="m-steat"><span>Стеатоз подтверждён<small>визуализация или биопсия</small></span></label>
+              <div class="group-title">Кардиометаболические факторы риска</div>
+              <div class="checks">
+                <label class="check"><input type="checkbox" class="m-cm"><span>ИМТ ≥ 25 кг/м² или окружность талии &gt; 94 см (М) / &gt; 80 см (Ж)<small>для азиатов ИМТ ≥ 23</small></span></label>
+                <label class="check"><input type="checkbox" class="m-cm"><span>Глюкоза натощак ≥ 5,6 ммоль/л, через 2 ч ≥ 7,8, HbA1c ≥ 5,7%, СД 2 типа или его лечение</span></label>
+                <label class="check"><input type="checkbox" class="m-cm"><span>АД ≥ 130/85 мм рт. ст. или антигипертензивная терапия</span></label>
+                <label class="check"><input type="checkbox" class="m-cm"><span>Триглицериды ≥ 1,70 ммоль/л или гиполипидемическая терапия</span></label>
+                <label class="check"><input type="checkbox" class="m-cm"><span>ЛПВП ≤ 1,0 ммоль/л (М) / ≤ 1,3 ммоль/л (Ж) или гиполипидемическая терапия</span></label>
+              </div>
+              <div class="group-title">Алкоголь</div>
+              <div class="field" style="max-width:320px"><div class="input"><input id="m-alc" type="number" inputmode="decimal" value="0" aria-label="Алкоголь, граммов этанола в неделю"><span class="unit">г этанола / нед</span></div></div>
+              <p style="font-size:14px;color:var(--text-3);margin:8px 0 0">Не знаете граммы? <a href="#" data-goto="alco" style="text-decoration:underline">Посчитайте в калькуляторе доз</a></p>
+            </div>
+
+            <!-- Алкоголь -->
+            <div class="calc" id="alco">
+              <h2>Дозы алкоголя</h2>
+              <p>Сколько граммов этанола пациент получает в неделю.</p>
+              <div id="drinks" class="checks"></div>
+              <button class="btn btn--ghost btn--sm" id="addDrink" style="margin-top:12px">+ Добавить напиток</button>
+              <div style="margin-top:20px"><button class="btn btn--dark btn--sm" id="toMasld">Перенести в критерии МАЖБП</button></div>
+            </div>
+          </div>
+
+          <aside class="result" id="result" aria-live="polite">
+            <div class="result__label" id="r-label">Результат</div>
+            <div class="result__value" id="r-value">—</div>
+            <span class="result__verdict" id="r-verdict">Введите данные</span>
+            <div class="result__scale" id="r-scale"><span class="result__pin" id="r-pin"></span></div>
+            <div class="result__text" id="r-text"></div>
+            <div class="result__formula" id="r-formula"></div>
+            <img class="peek result__peek" id="r-gilberka" src="assets/img/gilberka-happy.webp" alt="" aria-hidden="true">
+          </aside>
+        </div>
+        <p class="disclaimer">Калькуляторы предназначены для медицинских специалистов и не заменяют клиническое решение.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/articles-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/gilberka.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const num = id => { const v = parseFloat(String($(id).value).replace(",", ".")); return isFinite(v) ? v : NaN; };
+    const fmt = (v, d = 2) => v.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
+    let tab = "fib4", sex = "f";
+
+    // Жильберка реагирует на результат: норма — улыбается, иначе грустит
+    const MOODS = { happy: "assets/img/gilberka-happy.webp", sad: "assets/img/gilberka-sad.webp" };
+    Object.values(MOODS).forEach(src => { const i = new Image(); i.src = src; });
+    let mood = "happy";
+    function setMood(m) {
+      if (m === mood) return;
+      mood = m;
+      const g = $("r-gilberka");
+      g.src = MOODS[m];
+      g.classList.remove("bump"); void g.offsetWidth; g.classList.add("bump");
+    }
+
+    function show({ label, value, verdict, level, text, formula, pos, mood: m }) {
+      setMood(m || (!level || level === "low" ? "happy" : "sad"));
+      $("r-label").textContent = label;
+      $("r-value").textContent = value;
+      const v = $("r-verdict"); v.textContent = verdict; v.className = "result__verdict " + (level || "");
+      $("r-text").innerHTML = text || "";
+      $("r-formula").textContent = formula || "";
+      $("r-scale").style.display = pos == null ? "none" : "";
+      if (pos != null) $("r-pin").style.left = `calc(${Math.min(100, Math.max(0, pos * 100))}% - 3px)`;
+    }
+    const empty = (label, formula) => show({ label, value: "—", verdict: "Введите данные", formula, pos: null });
+
+    const zone = (v, a, b, max) => v < a ? v / a / 3 : v <= b ? 1 / 3 + (v - a) / (b - a) / 3 : 2 / 3 + Math.min((v - b) / (max - b), 1) / 3;
+
+    function fib4() {
+      const age = num("f-age"), ast = num("f-ast"), alt = num("f-alt"), plt = num("f-plt");
+      const F = "FIB-4 = возраст × АСТ / (тромбоциты × √АЛТ)";
+      if (![age, ast, alt, plt].every(x => x > 0)) return empty("FIB-4", F);
+      const v = age * ast / (plt * Math.sqrt(alt));
+      const low = age >= 65 ? 2.0 : 1.3;
+      let level, verdict, text;
+      if (v < low) { level = "low"; verdict = "Низкий риск"; text = "Выраженный фиброз маловероятен. Повторная оценка через 1–3 года при сохранении факторов риска."; }
+      else if (v <= 2.67) { level = "mid"; verdict = "Неопределённая зона"; text = "Рекомендуется второй этап: эластометрия печени или ELF-тест."; }
+      else { level = "high"; verdict = "Высокий риск"; text = "Высокая вероятность выраженного фиброза (F3–F4). Показана консультация гепатолога."; }
+      if (age < 35) text += "<br><br>У пациентов моложе 35 лет точность FIB-4 снижена.";
+      if (age >= 65) text += "<br><br>Для пациентов ≥ 65 лет используется нижний порог 2,0.";
+      show({ label: "FIB-4", value: fmt(v), verdict, level, text, formula: F, pos: zone(v, low, 2.67, 4) });
+    }
+
+    function apri() {
+      const ast = num("a-ast"), uln = num("a-uln"), plt = num("a-plt");
+      const F = "APRI = (АСТ / ВГН) / тромбоциты × 100";
+      if (![ast, uln, plt].every(x => x > 0)) return empty("APRI", F);
+      const v = (ast / uln) / plt * 100;
+      let level, verdict, text;
+      if (v < 0.5) { level = "low"; verdict = "Значимый фиброз маловероятен"; text = "APRI &lt; 0,5"; }
+      else if (v < 1.5) { level = "mid"; verdict = "Неопределённо"; text = "APRI 0,5–1,5: рекомендуется дополнительная оценка (эластометрия)."; }
+      else { level = "high"; verdict = "Вероятен значимый фиброз"; text = "APRI ≥ 1,5; при APRI ≥ 2,0 высока вероятность цирроза."; }
+      show({ label: "APRI", value: fmt(v), verdict, level, text, formula: F, pos: zone(v, 0.5, 1.5, 2.5) });
+    }
+
+    function masld() {
+      const steat = $("m-steat").checked;
+      const cm = [...document.querySelectorAll(".m-cm")].filter(c => c.checked).length;
+      const g = num("m-alc") || 0;
+      const [lo, hi] = sex === "f" ? [140, 350] : [210, 420];
+      const base = { label: "Классификация", formula: `Пороги для ${sex === "f" ? "женщин" : "мужчин"}: ${lo} и ${hi} г/нед`, pos: null };
+      if (!steat) return show({ ...base, value: "—", verdict: "Отметьте наличие стеатоза", text: "Классификация применяется при подтверждённом стеатозе печени." });
+      if (g > hi) return show({ ...base, value: "АБП", verdict: "Алкогольная болезнь печени", level: "high", text: `Потребление алкоголя > ${hi} г/нед.` });
+      if (cm === 0) return show({ ...base, value: "?", verdict: "Нет кардиометаболических факторов", level: "mid", text: "Рассмотрите другие причины стеатоза (лекарственные, моногенные, другие). При их отсутствии — криптогенная стеатотическая болезнь печени." });
+      if (g >= lo) return show({ ...base, value: "МетАБП", verdict: "Метаболическая + алкогольная", level: "mid", text: `Стеатоз, ${cm} кардиометаболич. ${cm === 1 ? "фактор" : "фактора(ов)"} и алкоголь ${lo}–${hi} г/нед.` });
+      show({ ...base, value: "МАЖБП", verdict: "Метаболически ассоциированная", level: "low", mood: "sad", text: `Стеатоз и ${cm} кардиометаболич. ${cm === 1 ? "фактор" : "фактора(ов)"} риска, алкоголь &lt; ${lo} г/нед.` });
+    }
+
+    // напитки
+    const presets = [["Пиво", 500, 5], ["Вино", 150, 12], ["Крепкий алкоголь", 50, 40]];
+    function drinkRow(name = "Пиво", ml = 500, pct = 5, n = 0) {
+      const d = document.createElement("div");
+      d.className = "fields drink";
+      d.style.cssText = "align-items:end;padding:14px;border:1.5px solid var(--line);border-radius:var(--r-sm)";
+      d.innerHTML = `
+        <div class="field"><label>Напиток</label><div class="input"><select aria-label="Напиток">${presets.map(p => `<option ${p[0] === name ? "selected" : ""}>${p[0]}</option>`).join("")}</select></div></div>
+        <div class="field"><label>Объём</label><div class="input"><input type="number" inputmode="decimal" class="d-ml" value="${ml}" aria-label="Объём порции, мл"><span class="unit">мл</span></div></div>
+        <div class="field"><label>Крепость</label><div class="input"><input type="number" inputmode="decimal" class="d-pct" value="${pct}" aria-label="Крепость, %"><span class="unit">%</span></div></div>
+        <div class="field"><label>Порций / нед</label><div class="input"><input type="number" inputmode="decimal" class="d-n" value="${n}" aria-label="Порций в неделю"></div></div>`;
+      d.querySelector("select").onchange = e => { const p = presets.find(p => p[0] === e.target.value); d.querySelector(".d-ml").value = p[1]; d.querySelector(".d-pct").value = p[2]; recalc(); };
+      $("drinks").appendChild(d);
+    }
+    presets.forEach(p => drinkRow(...p));
+    $("addDrink").onclick = () => { drinkRow(); recalc(); };
+    const grams = () => [...document.querySelectorAll(".drink")].reduce((s, d) => {
+      const v = k => parseFloat(d.querySelector(k).value) || 0;
+      return s + v(".d-ml") * v(".d-pct") / 100 * 0.789 * v(".d-n");
+    }, 0);
+    function alco() {
+      const g = grams();
+      show({ mood: g >= 140 ? "sad" : "happy", label: "Этанол в неделю", value: Math.round(g) + " г", verdict: g ? `≈ ${fmt(g / 10, 1)} стандартных порций по 10 г` : "Укажите количество порций",
+        level: g ? "" : "", text: g ? `В день в среднем ${fmt(g / 7, 0)} г.` : "", formula: "г = мл × % / 100 × 0,789", pos: null });
+    }
+    $("toMasld").onclick = () => { $("m-alc").value = Math.round(grams()); go("masld"); };
+
+    const calcs = { fib4, apri, masld, alco };
+    const recalc = () => calcs[tab]();
+    function go(t) {
+      tab = t;
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("is-active", b.dataset.tab === t));
+      const tabsRow = document.querySelector(".calc-tabs"), act = tabsRow.querySelector(".is-active");
+      tabsRow.scrollTo({ left: act.offsetLeft - (tabsRow.clientWidth - act.offsetWidth) / 2, behavior: "smooth" });
+      document.querySelectorAll(".calc").forEach(c => c.classList.toggle("is-active", c.id === t));
+      history.replaceState(null, "", "#" + t);
+      recalc();
+    }
+    document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => go(b.dataset.tab));
+    document.querySelectorAll("[data-goto]").forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.goto); });
+    $("m-sex").querySelectorAll("button").forEach(b => b.onclick = () => {
+      sex = b.dataset.v; $("m-sex").querySelectorAll("button").forEach(x => x.classList.toggle("is-active", x === b)); recalc();
+    });
+    document.querySelector(".panel").addEventListener("input", recalc);
+    document.querySelector(".panel").addEventListener("change", recalc);
+    go(calcs[location.hash.slice(1)] ? location.hash.slice(1) : "fib4");
+  </script>
+</body>
+</html>

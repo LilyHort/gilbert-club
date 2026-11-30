@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Контакты — Gilbert Club</title>
+  <meta name="theme-color" content="#FFC928">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('gc-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contacts">
+  <header id="header"></header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="crumbs"><a href="index.html">Главная</a><span>/</span><span>Контакты</span></nav>
+        <h1>Контакты</h1>
+        <p>Вопросы, идеи для статей, партнёрство — пишите, мы читаем всё.</p>
+      </div>
+    </section>
+    <section style="padding-bottom:72px">
+      <div class="container contact-grid">
+        <!-- Форма-макет: отправку нужно подключить к бэкенду сайта -->
+        <form class="panel form" onsubmit="event.preventDefault()">
+          <h2>Напишите нам</h2>
+          <div class="field"><label for="c-topic">Тема</label><div class="input"><input id="c-topic" required></div></div>
+          <div class="field"><label for="c-mail">E-mail</label><div class="input"><input id="c-mail" type="email" required></div></div>
+          <div class="field"><label for="c-text">Сообщение</label><textarea id="c-text" required></textarea></div>
+          <label class="check"><input type="checkbox" required><span>Согласен(на) на обработку персональных данных в соответствии с <a href="#" style="text-decoration:underline">Политикой</a></span></label>
+          <button class="btn btn--primary" type="submit">Отправить</button>
+        </form>
+        <div class="contact-list" id="contacts"></div>
+      </div>
+    </section>
+  </main>
+  <footer id="footer"></footer>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/articles-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/gilberka.js"></script>
+  <script>
+    const I = GC_ICONS;
+    const items = [
+      ["mailto:gilbert.club@yandex.ru", "E-mail", "gilbert.club@yandex.ru", I.mail, "bg-yellow"],
+      ["https://t.me/Gilbertclub", "Telegram", "t.me/Gilbertclub", I.tg, "bg-green"],
+      ["https://music.yandex.ru/album/22777948", "Подкаст", "Яндекс Музыка", I.mic, "bg-coral"],
+      ["https://www.youtube.com/gilbertclub", "YouTube", "youtube.com/gilbertclub", I.play, "bg-yellow"],
+      ["https://vk.ru/im/channels/-236100016", "ВКонтакте", "Сообщество клуба", I.users, "bg-green"],
+    ];
+    document.getElementById("contacts").innerHTML = items.map(([h, t, s, ic, bg]) => `
+      <a class="contact-item reveal" href="${h}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>
+        <span class="tool__ico ${bg}" style="margin:0;width:48px;height:48px">${ic}</span>
+        <span><small>${t}</small><b>${s}</b></span>
+      </a>`).join("");
+  </script>
+</body>
+</html>

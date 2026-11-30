@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gilbert Club — гепатологический хаб для врачей</title>
+  <meta name="description" content="Профессиональное сообщество гепатологов: статьи, калькуляторы, эластометрия, лекции и подкасты. Создано врачами для врачей.">
+  <meta name="theme-color" content="#FFC928">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('gc-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+  <header id="header"></header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <img class="peek hero__peek" src="assets/img/gilberka-peek-full.webp" alt="Жильберка, талисман клуба">
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow">Создано врачами для врачей</span>
+          <h1>Гепатология <span class="mark">без снобизма</span></h1>
+          <p class="hero__lead">Gilbert Club — место, где гепатологи делятся знаниями, разбирают сложные случаи и задают любые вопросы без страха осуждения.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="https://gilbert-club.ru/stranitsa-registratsii.html">Вступить в клуб</a>
+            <a class="btn btn--ghost" href="articles.html">Читать статьи</a>
+          </div>
+          <div class="hero__meta">
+            <div><b>с 2022</b><span>строим сообщество</span></div>
+            <div><b>20+</b><span>врачей-авторов</span></div>
+            <div><b>1</b><span>собственное клиническое исследование</span></div>
+          </div>
+        </div>
+
+        <div class="hero__art">
+          <div class="blob"></div>
+          <a class="float-card float-card--tg" href="https://t.me/Gilbertclub" target="_blank" rel="noopener" aria-label="Наш Telegram-канал @Gilbertclub"><span class="tg-ico" id="tgIco"></span><span><b>@Gilbertclub</b><small>анонсы каждой статьи</small></span></a>
+          <div class="float-card float-card--calc" aria-hidden="true">
+            <div class="fc-label">FIB-4</div>
+            <div class="fc-value">0,94</div>
+            <div class="fc-bar"></div>
+            <div class="fc-note">Низкий риск выраженного фиброза</div>
+          </div>
+          <div class="float-card float-card--article" aria-hidden="true"><span style="width:10px;height:10px;border-radius:50%;background:var(--coral)"></span>Новая статья каждую неделю</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИНСТРУМЕНТЫ -->
+    <section class="section--tight" aria-labelledby="tools-title">
+      <div class="container">
+        <h2 class="sr-only" id="tools-title">Инструменты клуба</h2>
+        <div class="tools" id="tools"></div>
+      </div>
+    </section>
+
+    <!-- НОВОЕ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Свежее</span><h2 style="margin-top:12px">Новые статьи</h2></div>
+          <a class="btn btn--ghost btn--sm" href="articles.html">Все статьи</a>
+        </div>
+        <div class="new-grid" id="newArticles"></div>
+      </div>
+    </section>
+
+    <!-- ПОПУЛЯРНОЕ -->
+    <section class="section" style="padding-top:0">
+      <div class="container popular">
+        <div>
+          <div class="section-head"><div><span class="eyebrow">Читают сейчас</span><h2 style="margin-top:12px">Популярное</h2></div></div>
+          <div class="articles articles--2" id="popularArticles"></div>
+        </div>
+        <aside class="popular__aside reveal">
+          <h3>Вечная классика</h3>
+          <div id="classicList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TELEGRAM / СООБЩЕСТВО -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="community reveal">
+          <div>
+            <span class="eyebrow" style="color:rgba(255,255,255,.6)">Будьте на связи</span>
+            <h2 style="margin-top:14px">Анонсы, подкасты и&nbsp;живое общение</h2>
+            <p>Каждую новую статью мы сначала анонсируем в Telegram. Подписывайтесь, чтобы ничего не пропустить.</p>
+            <a class="btn btn--primary" href="https://t.me/Gilbertclub" target="_blank" rel="noopener" id="tgBtn">Открыть Telegram</a>
+          </div>
+          <div class="socials" id="socials"></div>
+          <img class="peek community__peek" src="assets/img/gilberka-peek-full.webp" alt="" aria-hidden="true" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- АВТОРЫ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Люди клуба</span><h2 style="margin-top:12px">Наши авторы</h2><p>Практикующие гепатологи, гастроэнтерологи, радиологи и трансплантологи.</p></div>
+          <a class="btn btn--ghost btn--sm" href="about.html#team">Все врачи</a>
+        </div>
+        <div class="authors" id="authors"></div>
+      </div>
+    </section>
+
+    <!-- ПАРТНЁРЫ -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">Вместе с нами</span><h2 style="margin-top:12px">Партнёры</h2></div></div>
+        <div class="partners" id="partners"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/articles-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/gilberka.js"></script>
+  <script>
+    const I = GC_ICONS;
+    document.getElementById("tgIco").innerHTML = I.tg;
+    document.getElementById("tgBtn").insertAdjacentHTML("afterbegin", I.tg);
+    
+    const tools = [
+      { h: "calculators.html", t: "Калькуляторы", d: "FIB-4, APRI, критерии МАЖБП и дозы алкоголя", ic: I.calc, c: "tool--yellow", ib: "bg-ink" },
+      { h: "https://gilbert-club.ru/elastometriya-pecheni.html", t: "Эластометрия", d: "Как измерять, оценивать качество и интерпретировать", ic: I.wave, ib: "bg-green" },
+      { h: "https://gilbertclub.getcourse.ru/page0", t: "Лекции", d: "Записи лекций экспертов клуба", ic: I.cap, ib: "bg-yellow" },
+      { h: "https://music.yandex.ru/album/22777948", t: "Подкасты", d: "Разговоры с ключевыми экспертами", ic: I.mic, ib: "bg-coral" },
+    ];
+    document.getElementById("tools").innerHTML = tools.map(x => `
+      <a class="tool ${x.c || ""} reveal" href="${x.h}"${x.h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>
+        <span class="tool__ico ${x.ib}">${x.ic}</span>
+        <span class="tool__arrow">${I.arrow}</span>
+        <h3>${x.t}</h3><p>${x.d}</p>
+      </a>`).join("");
+
+    const byTag = t => GC_ARTICLES.filter(a => a.tags.includes(t));
+    const nw = byTag("new");
+    document.getElementById("newArticles").innerHTML = GC_card(nw[1]).replace('class="card ', 'class="card card--big ') + `<div class="stack">${GC_card(nw[0])}${GC_card(nw[2])}</div>`;
+    document.getElementById("popularArticles").innerHTML = byTag("popular").slice(0, 2).map(a => GC_card(a)).join("");
+    document.getElementById("classicList").innerHTML = [...byTag("featured"), byTag("popular")[2]].map((a, i) => `
+      <a class="list-card" href="${a.url}">
+        <span class="list-card__n">0${i + 1}</span>
+        <div><small>${a.topic}</small><h4>${a.title}</h4><small>${a.author}</small></div>
+      </a>`).join("");
+
+    const socials = [
+      { t: "Telegram", s: "Канал клуба", h: "https://t.me/Gilbertclub", bg: "#2AABEE", ic: I.tg },
+      { t: "ВКонтакте", s: "Сообщество", h: "https://vk.ru/im/channels/-236100016", bg: "#0077FF", ic: "VK" },
+      { t: "Подкасты", s: "Яндекс Музыка", h: "https://music.yandex.ru/album/22777948", bg: "#FC3F1D", ic: I.mic },
+      { t: "MAX", s: "Присоединиться", h: "https://max.ru/join/-as7fIYc0dlF3N83Q1XjUX6Hg28Sx3L2NPIc4jmFG2E", bg: "#7B5CFF", ic: I.chat },
+    ];
+    document.getElementById("socials").innerHTML = socials.map(x => `
+      <a class="social" href="${x.h}" target="_blank" rel="noopener">
+        <span class="social__ico" style="background:${x.bg}">${x.ic}</span>
+        <span><b>${x.t}</b><small>${x.s}</small></span>
+      </a>`).join("");
+
+    document.getElementById("authors").innerHTML = GC_AUTHORS.slice(0, 12).map(GC_author).join("");
+    document.getElementById("partners").innerHTML = GC_PARTNERS.map(src => `<div class="partner reveal"><img src="${src}" alt="Логотип партнёра" loading="lazy"></div>`).join("");
+  </script>
+</body>
+</html>

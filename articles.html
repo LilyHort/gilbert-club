@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Статьи — Gilbert Club</title>
+  <meta name="description" content="Статьи гепатологов клуба: МАЖБП, цирроз, трансплантация, лучевая диагностика и другие темы.">
+  <meta name="theme-color" content="#FFC928">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('gc-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="articles">
+  <header id="header"></header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="crumbs"><a href="index.html">Главная</a><span>/</span><span>Статьи</span></nav>
+        <h1>Статьи</h1>
+        <p>Уникальные материалы от практикующих врачей: разборы, обзоры исследований и клинические случаи.</p>
+        <label class="search-inline"><span id="sIco"></span><input id="q" type="search" placeholder="Найти статью"></label>
+      </div>
+    </section>
+    <section style="padding-bottom:72px">
+      <div class="container">
+        <h2 class="sr-only">Список статей</h2>
+        <div class="chips" id="chips"></div>
+        <p class="list-count" id="count"></p>
+        <div class="articles" id="list"></div>
+        <div class="load-more"><button class="btn btn--ghost" id="more">Показать ещё</button></div>
+        <div id="none" class="empty" style="display:none"><img class="peek" src="assets/img/gilberka-peek-full.webp" alt="" aria-hidden="true"><b style="color:var(--text)">Жильберка поискал, но ничего не нашёл</b><span>Попробуйте другой запрос или тему</span></div>
+      </div>
+    </section>
+  </main>
+  <footer id="footer"></footer>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/articles-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/gilberka.js"></script>
+  <script>
+    document.getElementById("sIco").innerHTML = GC_ICONS.search;
+    let topic = new URLSearchParams(location.search).get("topic") || "Все";
+    if (!GC_TOPICS.includes(topic)) topic = "Все";
+    const PAGE = 12; let shown = PAGE;
+    const chips = document.getElementById("chips"), list = document.getElementById("list"), q = document.getElementById("q");
+    const moreBtn = document.getElementById("more"), count = document.getElementById("count");
+    function render(reset = true) {
+      if (reset) shown = PAGE;
+      chips.innerHTML = GC_TOPICS.map(t => `<button class="chip${t === topic ? " is-active" : ""}" data-t="${t}">${t}</button>`).join("");
+      const s = q.value.trim().toLowerCase();
+      const items = GC_ARTICLES.filter(a => (topic === "Все" || a.topic === topic) && (!s || (a.title + a.text + a.author + a.topic).toLowerCase().includes(s)));
+      list.innerHTML = items.slice(0, shown).map(a => GC_card(a)).join("");
+      const n = items.length, w = n % 10 === 1 && n % 100 !== 11 ? "статья" : [2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100) ? "статьи" : "статей";
+      count.textContent = n ? `${n} ${w}` : "";
+      document.getElementById("none").style.display = n ? "none" : "flex";
+      moreBtn.style.display = n > shown ? "" : "none";
+      GC_reveal();
+    }
+    chips.addEventListener("click", e => {
+      const b = e.target.closest("[data-t]"); if (!b) return;
+      topic = b.dataset.t; history.replaceState(null, "", topic === "Все" ? "articles.html" : "?topic=" + encodeURIComponent(topic)); render();
+    });
+    q.addEventListener("input", () => render());
+    moreBtn.onclick = () => { shown += PAGE; render(false); };
+    render();
+    document.querySelector(".chip.is-active")?.scrollIntoView({ inline: "center", block: "nearest" });
+  </script>
+</body>
+</html>

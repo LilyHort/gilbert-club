@@ -29,6 +29,11 @@ jobs:
         run: |
           mkdir _site
           cp -r *.html favicon.ico site.webmanifest assets articles _site/
+          # страница «Прошедшие мероприятия» (прототип): только сама страница, данные и фото
+          mkdir -p _site/prototip-meropriyatiya/data
+          cp prototip-meropriyatiya/index.html prototip-meropriyatiya/events-common.js _site/prototip-meropriyatiya/
+          cp prototip-meropriyatiya/data/events.json _site/prototip-meropriyatiya/data/
+          cp -r prototip-meropriyatiya/media _site/prototip-meropriyatiya/
 
       - name: Настроить Pages
         uses: actions/configure-pages@v5

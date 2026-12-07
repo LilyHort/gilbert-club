@@ -5,3 +5,7 @@ __pycache__/
 .claude/
 .venv/
 venv/
+
+# Видео мероприятий — только локально (тяжёлые; на сайт — ссылкой на YouTube / Rutube / VK)
+prototip-meropriyatiya/media/**/*.mp4
+prototip-meropriyatiya/media/**/*.mov

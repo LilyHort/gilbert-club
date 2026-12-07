@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Прошедшие мероприятия — Gilbert Club (прототип)</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  /* для снимка: всё уже «появилось» */
+  .reveal{opacity:1!important;transform:none!important}
+  .peek{transform:none!important;animation:none!important}
+
+  /* ---------- заглушки фото/видео ---------- */
+  .ph{position:relative;overflow:hidden;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--text-3);
+      background:repeating-linear-gradient(135deg,var(--surface-2) 0 14px,#EFE8DA 14px 28px)}
+  .ph svg{width:30px;height:30px;opacity:.7}
+  .ph .lbl{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:600;background:rgba(255,255,255,.85);color:var(--text-2);padding:3px 8px;border-radius:999px}
+  .ph--y{background:repeating-linear-gradient(135deg,#FFF1C2 0 14px,#FFE9A3 14px 28px);color:#B88600}
+  .ph--g{background:repeating-linear-gradient(135deg,#DCEFE8 0 14px,#CBE6DC 14px 28px);color:var(--green)}
+  .ph--c{background:repeating-linear-gradient(135deg,#FFE3D9 0 14px,#FFD4C6 14px 28px);color:#D9573A}
+  .vid{background:linear-gradient(135deg,#2A2722,#1C1A16);color:#fff}
+  .vid .play{width:64px;height:64px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .vid .play svg{width:26px;height:26px;opacity:1;color:var(--ink);margin-left:4px}
+  .vid .dur{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:6px}
+  .vid .lbl{background:rgba(255,255,255,.14);color:#fff}
+  .more-ph{position:absolute;inset:0;background:rgba(28,26,22,.55);color:#fff;display:grid;place-items:center;font:600 22px var(--font-display)}
+
+  /* ---------- шапка страницы ---------- */
+  .ev-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+  .ev-top h1{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,5vw,54px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 0}
+  .ev-seg{width:340px;max-width:100%}
+  .ev-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+
+  .num-ph{opacity:.35;letter-spacing:.02em}
+  .chip-ph{border-style:dashed!important;color:var(--text-3)!important;background:transparent!important}
+
+  /* ---------- главное прошедшее ---------- */
+  .feat{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+  .mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;min-height:420px}
+  .mosaic .vid{grid-row:1/3}
+  .feat__info{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:14px}
+  .feat__info h2{font-family:var(--font-display);font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin:0}
+  .feat__info p{color:var(--text-2);margin:0}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .fact{background:var(--bg);border-radius:var(--r-sm);padding:12px 14px;font-size:14px;color:var(--text-2)}
+  .fact b{display:block;color:var(--text);font-size:15px}
+  .speakers{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-2)}
+  .speakers .avatars{margin:0}
+  .feat__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  .label-new{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--green)}
+  .label-new:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+  /* ---------- год + карточки ---------- */
+  .yr{display:flex;align-items:baseline;gap:14px;margin:0 0 20px}
+  .yr h2{font-family:var(--font-display);font-size:clamp(28px,3.4vw,40px);margin:0}
+  .yr span{color:var(--text-3);font-weight:600}
+  .yr:after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
+  .ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .ev{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .ev .ph{border-radius:0;aspect-ratio:16/10}
+  .ev .ph .lbl{top:12px;bottom:auto;left:12px}
+  .ev__date{position:absolute;right:12px;top:12px;background:var(--surface);border-radius:12px;padding:6px 10px;text-align:center;line-height:1.05;color:var(--text);box-shadow:var(--shadow)}
+  .ev__date b{display:block;font:600 20px var(--font-display)}
+  .ev__date small{font-size:11px;font-weight:600;color:var(--text-2);text-transform:uppercase}
+  .ev__body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .ev__body h3{font-size:18px;line-height:1.3;margin:0}
+  .ev__who{font-size:14px;color:var(--text-2);display:flex;align-items:center;gap:8px}
+  .ev__who img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+  .ev__meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}
+  .ev__meta span{font-size:12px;font-weight:600;color:var(--text-2);background:var(--bg);border-radius:999px;padding:5px 10px;display:inline-flex;gap:5px;align-items:center}
+  .ev__meta svg{width:14px;height:14px}
+  .tag--g{background:var(--green-soft)}.tag--c{background:#FFE3D9}
+
+  /* ---------- галерея ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:10px;grid-auto-flow:dense}
+  .gallery .w2{grid-column:span 2}.gallery .h2{grid-row:span 2}
+  .gallery .cap{position:absolute;left:10px;right:10px;bottom:10px;font-size:12px;font-weight:600;color:var(--text);background:rgba(255,255,255,.88);padding:6px 10px;border-radius:10px;line-height:1.3}
+
+  /* ---------- видео ---------- */
+  .videos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .vcard .ph{aspect-ratio:16/9}
+  .vcard b{display:block;font-size:15px;line-height:1.3;margin-top:10px}
+  .vcard small{color:var(--text-3);font-size:13px}
+
+  .meet h2,.feat__info h2,.ev-top h1{hyphens:manual}
+  .ev__body{min-width:0}
+  .ev__body h3{overflow-wrap:break-word;hyphens:auto}
+  .meet h2{font-family:var(--font-display);margin:14px 0 0;font-size:clamp(24px,3vw,36px);line-height:1.15}
+  .meet .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+
+  /* ---------- планшет ---------- */
+  @media (max-width:1100px){
+    .feat{grid-template-columns:1fr}
+    .feat__info{padding:0 4px 4px}
+    .mosaic{min-height:360px}
+    .ev-grid{grid-template-columns:repeat(2,1fr)}
+    .videos{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:900px){ .ev-stats{grid-template-columns:repeat(2,1fr)} }
+  /* ---------- телефон ---------- */
+  @media (max-width:640px){
+    .ev-seg{width:100%}
+    .feat{padding:12px;border-radius:var(--r)}
+    .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:200px 110px;min-height:0}
+    .mosaic .vid{grid-column:1/3;grid-row:1}
+    .mosaic .ph:nth-child(n+4){display:none}
+    .facts{grid-template-columns:1fr 1fr}
+    .ev-grid{grid-template-columns:1fr;gap:14px}
+    .ev{flex-direction:row}
+    .ev .ph{aspect-ratio:auto;width:112px;flex:0 0 112px}
+    .ev .ph .lbl,.ev .ph svg{display:none}
+    .ev__date{left:8px;right:8px;top:8px;padding:5px 4px}
+    .ev__date b{font-size:17px}
+    .ev__body{padding:14px;gap:6px}
+    .ev__body h3{font-size:16px}
+    .ev__body .tag{font-size:12px}
+    .ev__meta{padding-top:2px}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}
+    .gallery .w2{grid-column:span 2}
+    .gallery .hide-m{display:none}
+    .videos{display:flex;overflow:hidden;gap:12px}
+    .vcard{flex:0 0 78%}
+    .feat__btns .btn{flex:1}
+    .ev .ph .play{display:none}
+    .ev .ph .dur{left:8px;right:8px;text-align:center}
+    .ev-stats{gap:10px}
+    .ev-stats .stat{display:block;min-width:0;padding:14px}
+    .ev-stats .stat b{font-size:24px}
+    .ev-stats .stat span{margin:4px 0 0;font-size:13px}
+  }
+
+  /* ---------- данные из админки ---------- */
+  .ph.has-img{background:var(--surface-2) center/cover no-repeat}
+  .ph.has-img > svg{display:none}
+  .ev,.vcard,.mosaic>*{cursor:pointer}
+  .ev:hover{box-shadow:var(--shadow-lg)}
+  .empty-ev{background:var(--surface);border-radius:var(--r);padding:40px;text-align:center;color:var(--text-2)}
+  .dlg{position:fixed;inset:0;z-index:200;background:rgba(28,26,22,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px}
+  .dlg.is-open{display:flex}
+  .dlg__box{background:var(--surface);border-radius:var(--r-lg);max-width:920px;width:100%;padding:28px;position:relative}
+  .dlg__x{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);font-size:22px;cursor:pointer}
+  .dlg h2{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);line-height:1.15;margin:12px 48px 10px 0;hyphens:manual}
+  .dlg .meta{color:var(--text-2);font-size:15px}
+  .dlg .player{margin:20px 0;aspect-ratio:16/9;border-radius:var(--r-sm);overflow:hidden;background:#000}
+  .dlg .player iframe,.dlg .player video{width:100%;height:100%;border:0;display:block}
+  .dlg .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:16px}
+  .dlg .photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;cursor:zoom-in}
+  .dlg .mats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .lightbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
+  .lightbox.is-open{display:flex}
+  .lightbox img{max-width:94vw;max-height:88vh;border-radius:8px}
+  .lightbox button{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+  .lightbox .prev{left:16px}.lightbox .next{right:16px}.lightbox .close{top:24px;right:16px;transform:none}
+
+  /* ---------- фильтры: кнопка «Фильтры» → панель с форматами и годами ---------- */
+  .flt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:relative}
+  .flt--list{margin-bottom:32px}
+  .flt-count{color:var(--text-3);font-weight:600;font-size:14px;margin-left:4px}
+  .flt-reset{border:0;background:none;padding:0;color:var(--text-2);text-decoration:underline;text-underline-offset:3px;font:600 14px var(--font);cursor:pointer}
+  .fbtn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font:600 15px var(--font);color:var(--text);cursor:pointer}
+  .fbtn svg{width:18px;height:18px}
+  .fbtn[aria-expanded="true"]{border-color:var(--text)}
+  .fbtn b{min-width:22px;height:22px;border-radius:999px;background:var(--yellow);display:grid;place-items:center;font-size:12px;padding:0 6px}
+  .ftag{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 8px 0 14px;border-radius:999px;background:var(--yellow-soft);font-weight:600;font-size:14px}
+  .ftag button{border:0;background:transparent;font-size:18px;line-height:1;cursor:pointer;color:var(--text-2);padding:0 4px}
+  .fpanel{position:absolute;left:0;top:calc(100% + 10px);z-index:30;width:min(580px,100%);background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:22px;display:grid;gap:18px}
+  .fpanel h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+  .fchips{display:flex;flex-wrap:wrap;gap:8px}
+  .fchips .chip{margin:0}
+  .fchips .chip:disabled{opacity:.35;cursor:default}
+  .fpanel .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+  @media (max-width:640px){
+    .fpanel{width:100%;padding:18px}
+    .fpanel .foot .btn{flex:1}
+  }
+</style>
+</head>
+<body data-page="events" data-root="../">
+<header id="header"></header>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs"><a>Главная</a><span>/</span><a>Мероприятия</a><span>/</span><span>Прошедшие</span></nav>
+      <div class="ev-top">
+        <div>
+          <span class="eyebrow">Мероприятия клуба</span>
+          <h1>Прошедшие <span class="mark">мероприятия</span></h1>
+          <p>Очные встречи, школы, ретриты, секции на конгрессах, вебинары и стримы Gilbert Club. Фото и записи — для тех, кто не смог прийти или хочет пересмотреть.</p>
+        </div>
+      </div>
+      <div class="ev-stats" id="stats"></div>
+    </div>
+  </section>
+
+
+  <section class="section" style="padding-top:12px" id="featSec">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Последнее мероприятие</span></div></div>
+      <article class="feat" id="feat"></article>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="flt flt--list" id="filters"></div>
+    </div>
+    <div class="container" id="years"></div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="videosSec">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Видео</span><h2 style="margin-top:12px">Записи выступлений</h2></div><a class="btn btn--ghost btn--sm" href="https://gilbert-club.ru/video.html" target="_blank" rel="noopener">Все видео</a></div>
+      <div class="videos" id="videos"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="meet">
+        <div>
+          <span class="eyebrow">Не пропустите следующее</span>
+          <h2>Анонсы встреч и вебинаров — сначала в&nbsp;Telegram</h2>
+          <p>Подпишитесь на канал клуба, чтобы первыми узнавать о новых мероприятиях и успеть зарегистрироваться.</p>
+          <div class="btns"><a class="btn btn--primary" href="https://t.me/Gilbertclub" target="_blank" rel="noopener">Открыть Telegram</a></div>
+        </div>
+        <img class="peek meet__peek is-in" src="../assets/img/gilberka-peek-full.webp" alt="Жильберка">
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="footer"></footer>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="dlg__box" id="dlgBox"></div></div>
+<div class="lightbox" id="lb"><img alt=""><button class="prev" aria-label="Назад">‹</button><button class="next" aria-label="Вперёд">›</button><button class="close" aria-label="Закрыть">×</button></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/articles-data.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="events-common.js"></script>
+<script>
+document.querySelector(".nav a")?.insertAdjacentHTML("afterend", '<a aria-current="page">Мероприятия</a>');
+const { esc, fmtDate, dayMonth, plural, embedUrl, hasVideo } = GCE;
+const ic = {
+  cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>',
+};
+const TONES = ["ph--y", "ph--g", "", "ph--c"];
+/* «1:10:00» → «1 ч 10 мин», «0:38:00» → «38 мин»; если указаны секунды — как есть */
+const dur = d => { const t = GCE.durSec(d); if (!t || t % 60) return d; const h = Math.floor(t / 3600), m = Math.round(t % 3600 / 60); return h ? `${h} ч${m ? ` ${m} мин` : ""}` : `${m} мин`; };
+const $ = id => document.getElementById(id);
+const src = p => /^(data:|https?:|blob:)/.test(p) ? p : p;           // пути фото — относительно этой папки
+const bg = p => `style="background-image:url('${src(p)}')"`;
+
+let DATA, LIST, CATS, cat = "Все", showAllYears = false;
+
+async function load() {
+  // ?demo=1 — данные из демо-режима админки (хранятся в этом браузере)
+  const demo = new URLSearchParams(location.search).has("demo") && localStorage.getItem("gc-events-demo");
+  if (demo) return JSON.parse(demo);
+  const r = await fetch("data/events.json", { cache: "no-store" });
+  const d = await r.json();
+  // свои видеофайлы есть только локально (на GitHub не публикуются) — если файла нет, не показываем запись
+  await Promise.all((d.events || []).filter(e => e.video?.url && !/^https?:/.test(e.video.url)).map(async e => {
+    const ok = await fetch(e.video.url, { method: "HEAD" }).then(x => x.ok).catch(() => false);
+    if (!ok) e.video = { url: "", duration: "" };
+  }));
+  return d;
+}
+
+function media(e, i, opts = {}) {
+  const tone = TONES[i % TONES.length];
+  const date = opts.date ? `<div class="ev__date"><b>${dayMonth(e.date).d}</b><small>${dayMonth(e.date).m}</small></div>` : "";
+  if (hasVideo(e) && !opts.photoFirst) {
+    const cover = e.photos?.[0];
+    return `<div class="ph vid ${cover ? "has-img" : ""}" ${cover ? bg(cover) : ""}><span class="play">${ic.play}</span>${e.video.duration ? `<span class="dur">${esc(dur(e.video.duration))}</span>` : ""}${opts.lbl ? `<span class="lbl">${opts.lbl}</span>` : ""}${date}</div>`;
+  }
+  const p = e.photos?.[0];
+  return `<div class="ph ${p ? "has-img" : tone}" ${p ? bg(p) : ""}>${ic.cam}${p ? "" : '<span class="lbl">Фото</span>'}${date}</div>`;
+}
+
+function card(e, i) {
+  const who = (e.speakers || []).join(", ");
+  const meta = [];
+  if (hasVideo(e)) meta.push(`<span>${ic.play}Запись</span>`);
+  if (e.photos?.length) meta.push(`<span>${ic.cam}${e.photos.length} фото</span>`);
+  (e.materials || []).forEach(m => meta.push(`<span>${ic.file}${esc(m.title)}</span>`));
+  return `<article class="ev" data-id="${esc(e.id)}">
+    ${media(e, i, { date: true })}
+    <div class="ev__body">
+      <span class="tag" style="background:${tagBg(e.category)}">${esc(e.category)}${e.online ? " · онлайн" : e.city ? " · " + esc(e.city) : ""}</span>
+      <h3>${esc(e.title)}</h3>
+      ${who ? `<div class="ev__who">${esc(who)}</div>` : ""}
+      ${meta.length ? `<div class="ev__meta">${meta.join("")}</div>` : ""}
+    </div></article>`;
+}
+const tagBg = c => ["var(--yellow-soft)", "var(--green-soft)", "var(--surface-2)", "#FFE3D9"][Math.max(0, CATS.indexOf(c)) % 4];
+
+function renderStats() {
+  const s = GCE.stats(LIST);
+  const n = x => x.toLocaleString("ru-RU");
+  const photos = LIST.reduce((a, e) => a + (e.photos?.length || 0), 0);   // участников не считаем — этих данных нет
+  $("stats").innerHTML = `
+    <div class="stat stat--y"><b>${n(s.count)}</b><span>${plural(s.count, ["мероприятие", "мероприятия", "мероприятий"])} с 2022 года</span></div>
+    <div class="stat"><b>${n(photos)}</b><span>фото с мероприятий</span></div>
+    <div class="stat"><b>${s.hours ? n(s.hours) + " ч" : "—"}</b><span>видеозаписей</span></div>
+    <div class="stat"><b>${n(s.cities)}</b><span>${plural(s.cities, ["город", "города", "городов"])}${s.hasOnline ? " и онлайн" : ""}</span></div>`;
+}
+
+let year = "Все", panelOpen = false;
+const byFilters = (c = cat, y = year) => LIST.filter(e => (c === "Все" || e.category === c) && (y === "Все" || String(GCE.parseDate(e.date).y) === y));
+const yearsOf = list => [...new Set(list.map(e => GCE.parseDate(e.date).y))].sort((a, b) => b - a).map(String);
+const evWord = n => `${n} ${plural(n, ["мероприятие", "мероприятия", "мероприятий"])}`;
+const IC_FILTER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+
+function renderFilters() {
+  const n = byFilters().length, active = (cat !== "Все") + (year !== "Все");
+  const catsWithCount = CATS.filter(c => LIST.some(e => e.category === c));
+  const yrs = yearsOf(LIST);
+  const off = (c, y) => !byFilters(c, y).length ? " disabled" : "";   // пустое сочетание выбрать нельзя
+  $("filters").innerHTML = `
+      <button class="fbtn" id="fBtn" aria-expanded="${panelOpen}">${IC_FILTER}Фильтры${active ? `<b>${active}</b>` : ""}</button>
+      ${cat !== "Все" ? `<span class="ftag">${esc(cat)}<button data-clear="cat" aria-label="Убрать">×</button></span>` : ""}
+      ${year !== "Все" ? `<span class="ftag">${year}<button data-clear="year" aria-label="Убрать">×</button></span>` : ""}
+      <span class="flt-count">${evWord(n)}</span>
+      ${panelOpen ? `<div class="fpanel" id="fPanel">
+        <div><h4>Формат</h4><div class="fchips">${["Все", ...catsWithCount].map(c => `<button class="chip${c === cat ? " is-active" : ""}" data-c="${esc(c)}"${c === "Все" ? "" : off(c, year)}>${esc(c)}</button>`).join("")}</div></div>
+        <div><h4>Год</h4><div class="fchips">${["Все", ...yrs].map(y => `<button class="chip${y === year ? " is-active" : ""}" data-y="${y}"${y === "Все" ? "" : off(cat, y)}>${y}</button>`).join("")}</div></div>
+        <div class="foot"><button class="flt-reset" id="fReset">Сбросить</button><button class="btn btn--primary btn--sm" id="fDone">Показать ${evWord(n)}</button></div>
+      </div>` : ""}`;
+}
+function applyFilters() { renderFilters(); renderYears(); }
+
+function renderFeatured() {
+  const e = GCE.featured(LIST);
+  $("featSec").hidden = !e; if (!e) return;
+  const ph = e.photos || [];
+  const tiles = [0, 1, 2, 3].map(i => {
+    const p = ph[i + 1];                      // ph[0] — в большой плитке (обложка видео или главное фото)
+    const last = i === 3 && ph.length > 5;
+    return p ? `<div class="ph has-img" ${bg(p)}>${last ? `<div class="more-ph">+${ph.length - 5} фото</div>` : ""}</div>`
+             : `<div class="ph ${TONES[i]}">${ic.cam}<span class="lbl">Фото</span></div>`;
+  }).join("");
+  const first = hasVideo(e) ? media(e, 0, { lbl: "Запись трансляции" }) : (ph[0] ? `<div class="ph vid has-img" ${bg(ph[0])}></div>` : media(e, 0));
+  const facts = [["Дата", fmtDate(e.date)], ["Место", e.online ? "Онлайн" : e.city], ["Участников", e.participants ? `${e.participants} ${plural(e.participants, ["врач", "врача", "врачей"])}` : ""], ["Формат", e.format]].filter(f => f[1]);
+  $("feat").dataset.id = e.id;
+  $("feat").innerHTML = `
+    <div class="mosaic">${first}${tiles}</div>
+    <div class="feat__info">
+      ${(() => { const a = [hasVideo(e) && "запись", ph.length && `${ph.length} фото`, e.materials?.length && "материалы"].filter(Boolean); return a.length ? `<span class="label-new">Доступно: ${a.join(" · ")}</span>` : ""; })()}
+      <span class="tag" style="background:${tagBg(e.category)}">${esc(e.category)}</span>
+      <h2>${esc(e.title)}</h2>
+      ${e.description ? `<p>${esc(e.description)}</p>` : ""}
+      <div class="facts">${facts.map(([k, v]) => `<div class="fact">${k}<b>${esc(v)}</b></div>`).join("")}</div>
+      ${e.speakers?.length ? `<div class="speakers">${esc(e.speakers.join(", "))}</div>` : ""}
+      <div class="feat__btns">${hasVideo(e) ? '<a class="btn btn--primary" data-open>Смотреть запись</a>' : ""}<a class="btn btn--ghost" data-open>${ph.length ? "Смотреть фото" : "Подробнее"}</a></div>
+    </div>`;
+}
+
+function renderYears() {
+  const list = byFilters();
+  const byYear = {};
+  list.forEach(e => (byYear[GCE.parseDate(e.date).y] ||= []).push(e));
+  const years = Object.keys(byYear).sort((a, b) => b - a);
+  const shown = showAllYears || year !== "Все" ? years : years.slice(0, 2), rest = years.slice(shown.length);
+  $("years").innerHTML = !years.length ? `<div class="empty-ev">По выбранным фильтрам мероприятий нет.</div>` :
+    shown.map(y => `<div class="yr" id="y${y}"><h2>${y}</h2><span>${byYear[y].length} ${plural(byYear[y].length, ["мероприятие", "мероприятия", "мероприятий"])}</span></div>
+      <div class="ev-grid" style="margin-bottom:48px">${byYear[y].map(card).join("")}</div>`).join("") +
+    (rest.length ? `<div class="load-more" style="margin-top:-16px"><button class="btn btn--ghost" id="moreYears">Показать ещё</button></div>` : "");
+}
+
+function renderVideos() {
+  const v = LIST.filter(hasVideo).slice(0, 4);
+  $("videosSec").hidden = !v.length;
+  $("videos").innerHTML = v.map(e => `<div class="vcard" data-id="${esc(e.id)}">${media(e, 0)}<b>${esc(e.title)}</b><small>${esc(e.category)}${e.video.duration ? " · " + esc(dur(e.video.duration)) : ""}</small></div>`).join("");
+}
+
+/* ---------- окно мероприятия: видео, фото, материалы ---------- */
+let lbList = [], lbI = 0;
+function openEvent(id) {
+  const e = LIST.find(x => x.id === id); if (!e) return;
+  const emb = embedUrl(e.video?.url);
+  const file = /\.(mp4|webm|mov|m4v)$/i.test(e.video?.url || "") ? e.video.url : null;   // свой видеофайл (локально)
+  const place = e.online ? "онлайн" : e.city;
+  $("dlgBox").innerHTML = `<button class="dlg__x" aria-label="Закрыть">×</button>
+    <span class="tag" style="background:${tagBg(e.category)}">${esc(e.category)}</span>
+    <h2>${esc(e.title)}</h2>
+    <div class="meta">${fmtDate(e.date)}${place ? " · " + esc(place) : ""}${e.speakers?.length ? " · " + esc(e.speakers.join(", ")) : ""}</div>
+    ${e.description ? `<p style="margin-top:14px">${esc(e.description)}</p>` : ""}
+    ${file ? `<div class="player"><video controls preload="metadata" playsinline src="${esc(src(file))}"${e.photos?.[0] ? ` poster="${esc(src(e.photos[0]))}"` : ""}></video></div>`
+    : emb ? `<div class="player"><iframe src="${emb}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`
+          : e.video?.url ? `<p style="margin-top:16px"><a class="btn btn--primary" href="${esc(e.video.url)}" target="_blank" rel="noopener">Смотреть запись</a></p>` : ""}
+    ${e.photos?.length ? `<div class="photos">${e.photos.map((p, i) => `<img src="${src(p)}" alt="" data-i="${i}" loading="lazy">`).join("")}</div>` : ""}
+    ${e.materials?.length ? `<div class="mats">${e.materials.map(m => m.url ? `<a class="btn btn--ghost btn--sm" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a>` : `<span class="btn btn--ghost btn--sm" style="opacity:.6">${esc(m.title)}</span>`).join("")}</div>` : ""}`;
+  lbList = e.photos || [];
+  $("dlg").classList.add("is-open"); document.body.style.overflow = "hidden";
+}
+const closeDlg = () => { $("dlg").classList.remove("is-open"); $("dlgBox").innerHTML = ""; document.body.style.overflow = ""; };
+const lbShow = i => { lbI = (i + lbList.length) % lbList.length; $("lb").querySelector("img").src = src(lbList[lbI]); $("lb").classList.add("is-open"); };
+
+document.addEventListener("click", ev => {
+  const t = ev.target;
+  if (t.closest(".dlg__x") || t === $("dlg")) return closeDlg();
+  if (t.closest("#lb .close") || t === $("lb")) return $("lb").classList.remove("is-open");
+  if (t.closest("#lb .prev")) return lbShow(lbI - 1);
+  if (t.closest("#lb .next")) return lbShow(lbI + 1);
+  const img = t.closest(".dlg .photos img"); if (img) return lbShow(+img.dataset.i);
+  if (t.closest("#fBtn")) { panelOpen = !panelOpen; renderFilters(); return; }
+  if (t.closest("#fDone")) { panelOpen = false; renderFilters(); $("years").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (t.closest("#fReset")) { cat = "Все"; year = "Все"; applyFilters(); return; }
+  const cl = t.closest("[data-clear]"); if (cl) { cl.dataset.clear === "cat" ? cat = "Все" : year = "Все"; applyFilters(); return; }
+  if (t.closest("#fPanel .chip:disabled")) return;
+  const c = t.closest("#fPanel [data-c]"); if (c) { cat = c.dataset.c; applyFilters(); return; }
+  const y = t.closest("#fPanel [data-y]"); if (y) { year = y.dataset.y; applyFilters(); return; }
+  if (panelOpen && !t.closest("#filters")) { panelOpen = false; renderFilters(); }
+  if (t.closest("#moreYears")) { showAllYears = true; renderYears(); return; }
+  const card = t.closest("[data-id]"); if (card) openEvent(card.dataset.id);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && panelOpen) { panelOpen = false; renderFilters(); return; }
+  if (e.key === "Escape") { $("lb").classList.contains("is-open") ? $("lb").classList.remove("is-open") : closeDlg(); }
+  if ($("lb").classList.contains("is-open") && e.key === "ArrowLeft") lbShow(lbI - 1);
+  if ($("lb").classList.contains("is-open") && e.key === "ArrowRight") lbShow(lbI + 1);
+});
+
+load().then(d => {
+  DATA = d; LIST = GCE.published(d); CATS = d.categories || [];
+  const q = new URLSearchParams(location.search);                 // фильтры из адреса: ?cat=Школа&year=2025
+  if (q.get("cat") && CATS.includes(q.get("cat"))) cat = q.get("cat");
+  if (/^\d{4}$/.test(q.get("year") || "")) year = q.get("year");
+  renderStats(); renderFilters(); renderFeatured(); renderYears(); renderVideos();
+  // для сборки PDF: высота страницы после отрисовки
+  document.fonts.ready.then(() => setTimeout(() => document.documentElement.setAttribute("data-h", Math.ceil(document.documentElement.scrollHeight)), 600));
+}).catch(err => { $("years").innerHTML = `<div class="empty-ev">Не удалось загрузить мероприятия (${esc(err.message)}). Страницу нужно открывать через сервер, не как файл.</div>`; });
+</script>
+</body>
+</html>
